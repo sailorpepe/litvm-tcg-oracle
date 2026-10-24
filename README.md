@@ -397,7 +397,6 @@ python3 scripts/deploy_v2.py
 | Resource | URL |
 |----------|-----|
 | **Live App** | [the-undesirables.com/litvm](https://www.the-undesirables.com/litvm) |
-| **Weather Dashboard** | [shroomy-oracle.vercel.app/weather](https://shroomy-oracle.vercel.app/weather) |
 | **Block Explorer** | [liteforge.explorer.caldera.xyz](https://liteforge.explorer.caldera.xyz) |
 | **Faucet** | [liteforge.hub.caldera.xyz](https://liteforge.hub.caldera.xyz) |
 | **LitVM** | [litvm.com](https://litvm.com) |
