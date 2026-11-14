@@ -10,12 +10,12 @@ Built on [LitVM LiteForge](https://litvm.com/) — Litecoin's EVM-Compatible Lay
 
 [![GitHub stars](https://img.shields.io/github/stars/sailorpepe/litvm-tcg-oracle?style=flat-square)](https://github.com/sailorpepe/litvm-tcg-oracle/stargazers)
 [![License: BSL 1.1](https://img.shields.io/badge/License-BSL_1.1-blue.svg)](LICENSE)
-[![Chain](https://img.shields.io/badge/Chain-LitVM_LiteForge_(4441)-00dcff.svg)](https://liteforge.explorer.caldera.xyz)
+[![Chain](https://img.shields.io/badge/Chain-LitVM_LiteForge_(4441)-00dcff.svg)](https://explorer.testnet.liteforge.zeeve.net)
 [![Products](https://img.shields.io/badge/Products-456K+-00ff6a.svg)](https://www.the-undesirables.com/litvm)
 [![Price Rows](https://img.shields.io/badge/Price_Data-26.9M_rows-f472b6.svg)](#-data-pipeline)
 [![Tests](https://img.shields.io/badge/Tests-Passing-22c55e.svg)](#-testing)
 
-[Live App](https://www.the-undesirables.com/litvm) · [Block Explorer](https://liteforge.explorer.caldera.xyz) · [API Docs](https://www.the-undesirables.com/docs)
+[Live App](https://www.the-undesirables.com/litvm) · [Block Explorer](https://explorer.testnet.liteforge.zeeve.net) · [API Docs](https://www.the-undesirables.com/docs)
 
 </div>
 
@@ -160,14 +160,14 @@ A trustless price oracle for the $50B+ trading card market — verifying 284,000
 
 | Contract | Address | Purpose | Gas Cost |
 |----------|---------|---------|----------|
-| **MerklePriceOracle** | [`0x96B1...70Cd`](https://liteforge.explorer.caldera.xyz/address/0x96B124f50156589274ADF8F674509374752170Cd) | Merkle root for 290K prices | ~162K (hourly) |
-| **GradedPriceOracle** | [`0xc159...636B`](https://liteforge.explorer.caldera.xyz/address/0xc159550e9e751d6E75A0A06Bb04cfA2f59aD636B) | Graded prices Merkle root (PSA 10–5) | ~101K (1 tx/day) |
-| **WeatherEdgeOracle** | [`0x9955...6696`](https://liteforge.explorer.caldera.xyz/address/0x9955afC8AE25405ed9FcE66c23fa8E02eB3b6696) | 10-city weather Merkle root (NWS vs Kalshi) | ~162K (1 tx/hour) |
-| **TCGPriceOracleV2** | [`0x697b...720E`](https://liteforge.explorer.caldera.xyz/address/0x697bF6AE96fb05a47106abd012C39855A16a720E) | Live price feed + TWAP | ~450K (1 tx/hour) |
-| **TCGPriceOracle (V1)** | [`0xA79C...5771`](https://liteforge.explorer.caldera.xyz/address/0xA79C6b3922949fcaBb518f56f0B6e68Ca7115771) | Original oracle (retired) | — |
-| **GradeNotary** | [`0x36C0...B570`](https://liteforge.explorer.caldera.xyz/address/0x36C02dA8a0983159322a80FFE9F24b1acfF8B570) | AI card grading on-chain notary (NFT) | ~90K |
-| **GradingEscrow** | [`0xe784...bB82`](https://liteforge.explorer.caldera.xyz/address/0xe784d2AE4171De8f909eb638a60BE03B2341bB82) | Grading payment (0.001 zkLTC) | — |
-| **TCGOracleToken** | [`0x8D0A...9AD4`](https://liteforge.explorer.caldera.xyz/address/0x8D0AF701d318Be518F9ca6934B8F76Be24029AD4) | TCGO governance token (1M supply) | — |
+| **MerklePriceOracle** | [`0x96B1...70Cd`](https://explorer.testnet.liteforge.zeeve.net/address/0x96B124f50156589274ADF8F674509374752170Cd) | Merkle root for 290K prices | ~162K (hourly) |
+| **GradedPriceOracle** | [`0xc159...636B`](https://explorer.testnet.liteforge.zeeve.net/address/0xc159550e9e751d6E75A0A06Bb04cfA2f59aD636B) | Graded prices Merkle root (PSA 10–5) | ~101K (1 tx/day) |
+| **WeatherEdgeOracle** | [`0x9955...6696`](https://explorer.testnet.liteforge.zeeve.net/address/0x9955afC8AE25405ed9FcE66c23fa8E02eB3b6696) | 10-city weather Merkle root (NWS vs Kalshi) | ~162K (1 tx/hour) |
+| **TCGPriceOracleV2** | [`0x697b...720E`](https://explorer.testnet.liteforge.zeeve.net/address/0x697bF6AE96fb05a47106abd012C39855A16a720E) | Live price feed + TWAP | ~450K (1 tx/hour) |
+| **TCGPriceOracle (V1)** | [`0xA79C...5771`](https://explorer.testnet.liteforge.zeeve.net/address/0xA79C6b3922949fcaBb518f56f0B6e68Ca7115771) | Original oracle (retired) | — |
+| **GradeNotary** | [`0x36C0...B570`](https://explorer.testnet.liteforge.zeeve.net/address/0x36C02dA8a0983159322a80FFE9F24b1acfF8B570) | AI card grading on-chain notary (NFT) | ~90K |
+| **GradingEscrow** | [`0xe784...bB82`](https://explorer.testnet.liteforge.zeeve.net/address/0xe784d2AE4171De8f909eb638a60BE03B2341bB82) | Grading payment (0.001 zkLTC) | — |
+| **TCGOracleToken** | [`0x8D0A...9AD4`](https://explorer.testnet.liteforge.zeeve.net/address/0x8D0AF701d318Be518F9ca6934B8F76Be24029AD4) | TCGO governance token (1M supply) | — |
 
 ### MerklePriceOracle — How It Works
 
@@ -397,8 +397,8 @@ python3 scripts/deploy_v2.py
 | Resource | URL |
 |----------|-----|
 | **Live App** | [the-undesirables.com/litvm](https://www.the-undesirables.com/litvm) |
-| **Block Explorer** | [liteforge.explorer.caldera.xyz](https://liteforge.explorer.caldera.xyz) |
-| **Faucet** | [liteforge.hub.caldera.xyz](https://liteforge.hub.caldera.xyz) |
+| **Block Explorer** | [explorer.testnet.liteforge.zeeve.net](https://explorer.testnet.liteforge.zeeve.net) |
+| **Faucet** | [faucet.testnet.liteforge.zeeve.net](https://faucet.testnet.liteforge.zeeve.net) |
 | **LitVM** | [litvm.com](https://litvm.com) |
 | **MCP Server** | [pypi.org/project/undesirables-mcp-server](https://pypi.org/project/undesirables-mcp-server/) |
 | **npm Plugin** | [npmjs.com/package/plugin-undesirables](https://www.npmjs.com/package/plugin-undesirables) |

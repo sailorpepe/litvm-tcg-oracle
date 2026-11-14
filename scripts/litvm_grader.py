@@ -25,7 +25,7 @@ load_dotenv()
 # ── Config ──
 API_BASE     = "https://the-undesirables.com/api/litvm/grade"
 API_KEY      = os.getenv("GRADING_API_KEY")
-RPC_URL      = "https://liteforge.rpc.caldera.xyz/http"
+RPC_URL      = "https://rpc.testnet.liteforge.zeeve.net"
 CHAIN_ID     = 4441
 ESCROW_ADDR  = "0xe784d2AE4171De8f909eb638a60BE03B2341bB82"
 PRIVATE_KEY  = os.getenv("LITVM_TESTNET_PK")

@@ -15,7 +15,7 @@ module.exports = {
   },
   networks: {
     liteforge: {
-      url: "https://liteforge.rpc.caldera.xyz/http",
+      url: "https://rpc.testnet.liteforge.zeeve.net",
       chainId: 4441,
       accounts: process.env.DEPLOYER_PRIVATE_KEY
         ? [`0x${process.env.DEPLOYER_PRIVATE_KEY.replace(/^0x/, "")}`]
@@ -31,8 +31,8 @@ module.exports = {
         network: "liteforge",
         chainId: 4441,
         urls: {
-          apiURL: "https://liteforge.explorer.caldera.xyz/api",
-          browserURL: "https://liteforge.explorer.caldera.xyz"
+          apiURL: "https://explorer.testnet.liteforge.zeeve.net/api",
+          browserURL: "https://explorer.testnet.liteforge.zeeve.net"
         }
       }
     ]

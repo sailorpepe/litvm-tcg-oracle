@@ -98,7 +98,7 @@ except ImportError:
     print("  ⚠️  web3 not installed. Run: pip install web3")
     sys.exit(0)
 
-w3 = Web3(Web3.HTTPProvider("https://liteforge.rpc.caldera.xyz/http", request_kwargs={"timeout": 15}))
+w3 = Web3(Web3.HTTPProvider("https://rpc.testnet.liteforge.zeeve.net", request_kwargs={"timeout": 15}))
 if not w3.is_connected():
     print("  ❌ Cannot connect to LiteForge RPC")
     sys.exit(1)

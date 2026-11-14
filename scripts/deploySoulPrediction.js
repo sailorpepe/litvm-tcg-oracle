@@ -44,7 +44,7 @@ async function main() {
 
   console.log("\n✅ SoulPredictionOracle deployed:", addr);
   console.log("Owner:", await oracle.owner());
-  console.log("Explorer: https://liteforge.explorer.caldera.xyz/address/" + addr);
+  console.log("Explorer: https://explorer.testnet.liteforge.zeeve.net/address/" + addr);
   console.log("\nNext: commitRoot(20260701, 0x56da5c8b…, 819) — see header notes.");
 }
 

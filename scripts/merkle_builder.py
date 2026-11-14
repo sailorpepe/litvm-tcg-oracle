@@ -27,7 +27,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # ─── Configuration ─────────────────────────────────────────
-RPC_URL = "https://liteforge.rpc.caldera.xyz/http"
+RPC_URL = "https://rpc.testnet.liteforge.zeeve.net"
 CHAIN_ID = 4441
 DB_PATH = os.path.expanduser("~/.cache/market_memory.sqlite")
 

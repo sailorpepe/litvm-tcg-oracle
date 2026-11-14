@@ -7,7 +7,7 @@
  *
  * Prerequisites:
  *   1. Set DEPLOYER_PRIVATE_KEY in .env (a wallet with testnet funds only)
- *   2. Wallet must have zkLTC for gas (free from faucet: liteforge.hub.caldera.xyz)
+ *   2. Wallet must have zkLTC for gas (free from faucet: faucet.testnet.liteforge.zeeve.net)
  *   3. Run: npx hardhat run scripts/deploy.js --network liteforge
  *
  * Post-deployment:
@@ -93,7 +93,7 @@ async function main() {
   
   if (balance === 0n) {
     console.error("\n  ERROR: No zkLTC balance. Get testnet tokens from:");
-    console.error("  https://liteforge.hub.caldera.xyz\n");
+    console.error("  https://faucet.testnet.liteforge.zeeve.net\n");
     process.exit(1);
   }
   
@@ -166,7 +166,7 @@ async function main() {
   console.log(`  Chain:     LitVM LiteForge (4441)`);
   console.log(`  Products:  ${productCount}`);
   console.log(`  Owner:     ${owner} (pending transfer to burner)`);
-  console.log(`  Explorer:  https://liteforge.explorer.caldera.xyz/address/${address}`);
+  console.log(`  Explorer:  https://explorer.testnet.liteforge.zeeve.net/address/${address}`);
   console.log("=".repeat(60));
   
   console.log("\n  NEXT STEPS:");

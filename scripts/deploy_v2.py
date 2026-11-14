@@ -27,7 +27,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # ─── Configuration ─────────────────────────────────────────
-RPC_URL = "https://liteforge.rpc.caldera.xyz/http"
+RPC_URL = "https://rpc.testnet.liteforge.zeeve.net"
 CHAIN_ID = 4441
 DB_PATH = os.path.expanduser("~/.cache/market_memory.sqlite")
 ABI_PATH = os.path.join(os.path.dirname(__file__), "TCGPriceOracleV2_abi.json")
@@ -118,7 +118,7 @@ def deploy():
     print(f"  Balance:  {balance_eth} zkLTC")
     
     if balance == 0:
-        print("\n  ERROR: No zkLTC. Get tokens from https://liteforge.hub.caldera.xyz")
+        print("\n  ERROR: No zkLTC. Get tokens from https://faucet.testnet.liteforge.zeeve.net")
         sys.exit(1)
     
     # Load ABI and bytecode
@@ -224,7 +224,7 @@ def deploy():
         "product_count": product_count,
         "total_updates": total_updates,
         "deployed_at": int(time.time()),
-        "explorer": f"https://liteforge.explorer.caldera.xyz/address/{contract_address}",
+        "explorer": f"https://explorer.testnet.liteforge.zeeve.net/address/{contract_address}",
     }
     
     result_path = os.path.join(os.path.dirname(__file__), "v2_deployment.json")

@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-RPC = "https://liteforge.rpc.caldera.xyz/http"
+RPC = "https://rpc.testnet.liteforge.zeeve.net"
 CHAIN = 4441
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -189,7 +189,7 @@ def main():
         "first_root": root_hex,
         "total_products": len(rows),
         "deployed_at": int(time.time()),
-        "explorer": f"https://liteforge.explorer.caldera.xyz/address/{addr}",
+        "explorer": f"https://explorer.testnet.liteforge.zeeve.net/address/{addr}",
     }
     deploy_path = os.path.join(SCRIPT_DIR, "merkle_deployment.json")
     with open(deploy_path, "w") as f:
