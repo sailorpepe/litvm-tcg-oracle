@@ -6,6 +6,11 @@ Polls the grading API for pending card grade requests,
 runs Qwen VL vision model to grade the card, then posts
 the grade on-chain via the GradingEscrow contract.
 
+If the AI is missing, fails, or gives no usable answer, the card gets no grade:
+nothing is reported and the request stays open. A grade is never made up.
+
+Card grading was retired in October 2026, so the website takes no new requests.
+
 Usage:
   ./venv/bin/python litvm_grader.py
 
@@ -13,6 +18,7 @@ Runs as a cron job every 60 seconds.
 """
 
 import os
+import re
 import json
 import sys
 import requests
@@ -86,30 +92,35 @@ def grade_card_with_qwen(image_path, card_name="Unknown"):
         ])
         response, _ = model.chat(tokenizer, query=query, history=None)
         
-        # Parse the JSON response
-        result = json.loads(response.strip())
+        result = read_grade(response)
+        if result is None:
+            print("  The AI's answer isn't a usable grade")
         return result
         
-    except ImportError:
-        print("Qwen VL not available, using heuristic grading")
-        return heuristic_grade()
+    except ImportError as e:
+        print(f"  Qwen VL isn't installed: {e}")
+        return None
     except Exception as e:
-        print(f"Qwen VL failed: {e}, using heuristic grading")
-        return heuristic_grade()
+        print(f"  Qwen VL failed: {e}")
+        return None
 
 
-def heuristic_grade():
-    """Fallback grading using random realistic scores."""
-    import random
-    # Most cards grade between 6-9
-    base = random.choice([6, 7, 7, 7, 8, 8, 8, 9])
-    return {
-        "grade": base,
-        "centering": max(1, min(10, base + random.randint(-1, 1))),
-        "corners": max(1, min(10, base + random.randint(-1, 1))),
-        "edges": max(1, min(10, base + random.randint(-1, 1))),
-        "surface": max(1, min(10, base + random.randint(-1, 1))),
-    }
+def read_grade(answer):
+    """The AI's answer as scores from 1 to 10, or None if it isn't one. Never guesses."""
+    found = re.search(r"\{.*\}", answer or "", re.DOTALL)
+    if not found:
+        return None
+    try:
+        data = json.loads(found.group(0))
+    except ValueError:
+        return None
+    scores = {}
+    for name in ("grade", "centering", "corners", "edges", "surface"):
+        value = data.get(name)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not 1 <= value <= 10:
+            return None
+        scores[name] = value
+    return scores
 
 
 def fulfill_grade_onchain(request_id_int, grade):
@@ -144,6 +155,10 @@ def main():
     print(f"Polling {API_BASE} for pending grades...")
     try:
         resp = requests.get(API_BASE, params={"key": API_KEY}, timeout=15)
+        if resp.status_code == 410:
+            print("Card grading has been retired: the website takes no requests.")
+            return
+        resp.raise_for_status()
         data = resp.json()
     except Exception as e:
         print(f"Failed to fetch pending grades: {e}")
@@ -202,10 +217,15 @@ def main():
         # 3. Run AI grading
         print(f"  Running AI grading...")
         result = grade_card_with_qwen(temp_path, card_name)
-        print(f"  Result: {json.dumps(result)}")
         
         # Clean up temp file
         os.unlink(temp_path)
+        
+        # No answer from the AI means no grade. Never make one up.
+        if result is None:
+            print(f"  ❌ No grade for {card_name}: nothing was reported, the request stays open")
+            continue
+        print(f"  Result: {json.dumps(result)}")
         
         # 4. Post grade on-chain (using request count from contract)
         # Note: We need to find the on-chain requestId that matches
@@ -225,9 +245,11 @@ def main():
                     "surface": result.get("surface"),
                 },
             }, timeout=15)
+            del_resp.raise_for_status()
             print(f"  Reported to API: {del_resp.json()}")
         except Exception as e:
-            print(f"  Failed to report result: {e}")
+            print(f"  ❌ Failed to report result: {e}")
+            continue
         
         print(f"  ✅ Graded {card_name}: {result['grade']}/10")
     

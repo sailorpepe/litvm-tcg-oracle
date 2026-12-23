@@ -292,7 +292,7 @@ if __name__ == "__main__":
                         help="Get Merkle proof for a specific product ID")
     args = parser.parse_args()
 
-    if args.proof:
+    if args.proof is not None:
         try:
             result = get_proof_for_product(args.proof)
             print(json.dumps(result, indent=2))

@@ -4,7 +4,7 @@
 
 # ⚡ LitVM TCG Oracle
 
-**On-Chain Price Oracle & AI Card Grader for 446,000+ Trading Cards**
+**On-Chain Price Oracle for 446,000+ Trading Cards**
 
 Built on [LitVM LiteForge](https://litvm.com/) — Litecoin's EVM-Compatible Layer 2
 
@@ -35,11 +35,8 @@ Built on [LitVM LiteForge](https://litvm.com/) — Litecoin's EVM-Compatible Lay
 https://mcp.the-undesirables.com
 ```
 
-No install, no account, no API key. **12 tools** over streamable HTTP (MCP protocol
-`2025-06-18`; legacy SSE also served). Free tools answer immediately. Paid tools return an
-x402 `payment_required` carrying amount, network, and `payTo` — an agent with a funded
-wallet can settle and retry in the same session. Settlement only occurs on a successful
-response; failed calls are never charged.
+No install, no account, no API key. It speaks streamable HTTP (MCP protocol `2025-06-18`;
+legacy SSE also served). Every tool is free right now: pay-per-call is paused.
 
 **Claude Desktop / Perplexity** — add it as a custom remote connector (Perplexity:
 Settings → Connectors → + Custom Connector → Remote).
@@ -54,9 +51,8 @@ Settings → Connectors → + Custom Connector → Remote).
 }
 ```
 
-Tools: `search_tcg_products`, `market_snapshot`, `grade_card`, `grade_or_not`,
-`simulate_price`, `card_forecast`, `trending_cards`, `optimize_portfolio`,
-`recommend_workflow`, `check_accuracy`.
+Some of the tools: `search_tcg_products`, `graded_asks`, `jp_summary`, `census_summary`,
+`loan_terms_preview`, `sports_board`, `oracle_scorecard`. The server lists them all when you connect.
 
 Search is set-aware — `search_tcg_products("Base Set Charizard")` separates Base Set,
 Base Set 2, and Shadowless rather than returning every Charizard printing. Every result
@@ -85,14 +81,14 @@ carries a `set` field and a `product_id` you can pass straight to the other tool
 
 ## 🔮 Overview
 
-A trustless price oracle for the $50B+ trading card market — verifying 284,000+ actively-priced products on-chain using Merkle proofs (of 456K+ indexed), with a TWAP price feed for the top 50 blue-chip cards and AI-powered card grading.
+A trustless price oracle for the $50B+ trading card market — verifying 284,000+ actively-priced products on-chain using Merkle proofs (of 456K+ indexed), with a TWAP price feed for the top 50 blue-chip cards.
 
 | Feature | Description |
 |---------|-------------|
 | **📊 Merkle Price Oracle** | 290K priced products (of 456K+ indexed) verified via a single on-chain Merkle root. Anyone can prove any price. |
 | **💎 Graded 100** | Top 100 graded cards ranked by PSA premium — switchable by grade (PSA 10–5) |
 | **⚡ Price Feed (V2)** | Top 50 blue-chip products, 24-period TWAP ring buffer — the hourly updater skips while the USD source is frozen (since 2026-09-07) |
-| **🔍 AI Card Grader** | Upload a card photo → get PSA-style grade in ~60 seconds via Qwen 2.5 VL 7B |
+| **🔍 AI Card Grader** | Retired in October 2026. The website takes no new cards. |
 | **🔎 eBay Comps** | Real-time active eBay listings via Browse API for price comparison |
 | **🌐 Free REST API** | Search, history, eBay comps — free for any app or agent to consume |
 | **🤖 Zero Cloud** | Runs on a Mac Mini. No AWS, no OpenAI. Local AI inference via Ollama. |
@@ -140,7 +136,7 @@ A trustless price oracle for the $50B+ trading card market — verifying 284,000
       │  SQLite DB   │     └──────────────────────────────────┘
       │  26.9M rows  │
       │  FastAPI      │────▶  REST API (search, history, eBay)
-      │  Ollama       │────▶  AI Card Grading (Qwen 2.5 VL 7B)
+      │  Ollama       │────▶  AI Card Grading (retired)
       └──────────────┘
              │
              ▼
@@ -160,13 +156,13 @@ A trustless price oracle for the $50B+ trading card market — verifying 284,000
 
 | Contract | Address | Purpose | Gas Cost |
 |----------|---------|---------|----------|
-| **MerklePriceOracle** | [`0x96B1...70Cd`](https://explorer.testnet.liteforge.zeeve.net/address/0x96B124f50156589274ADF8F674509374752170Cd) | Merkle root for 290K prices | ~162K (hourly) |
-| **GradedPriceOracle** | [`0xc159...636B`](https://explorer.testnet.liteforge.zeeve.net/address/0xc159550e9e751d6E75A0A06Bb04cfA2f59aD636B) | Graded prices Merkle root (PSA 10–5) | ~101K (1 tx/day) |
+| **MerklePriceOracle** | [`0x20A8...e80E`](https://explorer.testnet.liteforge.zeeve.net/address/0x20A812309AD14aa39B59aE2791972dfe8dDDe80E) | Merkle root for 290K prices | ~162K (hourly) |
+| **GradedPriceOracle** | [`0x6cca...2f17`](https://explorer.testnet.liteforge.zeeve.net/address/0x6cca6D7727525595D3A5A1197133086507b82f17) | Graded prices Merkle root (PSA 10–5) | ~101K (1 tx/day) |
 | **WeatherEdgeOracle** | [`0x9955...6696`](https://explorer.testnet.liteforge.zeeve.net/address/0x9955afC8AE25405ed9FcE66c23fa8E02eB3b6696) | 10-city weather Merkle root (NWS vs Kalshi) | ~162K (1 tx/hour) |
 | **TCGPriceOracleV2** | [`0x697b...720E`](https://explorer.testnet.liteforge.zeeve.net/address/0x697bF6AE96fb05a47106abd012C39855A16a720E) | Live price feed + TWAP | ~450K (1 tx/hour) |
 | **TCGPriceOracle (V1)** | [`0xA79C...5771`](https://explorer.testnet.liteforge.zeeve.net/address/0xA79C6b3922949fcaBb518f56f0B6e68Ca7115771) | Original oracle (retired) | — |
-| **GradeNotary** | [`0x36C0...B570`](https://explorer.testnet.liteforge.zeeve.net/address/0x36C02dA8a0983159322a80FFE9F24b1acfF8B570) | AI card grading on-chain notary (NFT) | ~90K |
-| **GradingEscrow** | [`0xe784...bB82`](https://explorer.testnet.liteforge.zeeve.net/address/0xe784d2AE4171De8f909eb638a60BE03B2341bB82) | Grading payment (0.001 zkLTC) | — |
+| **GradeNotary** | [`0x36C0...B570`](https://explorer.testnet.liteforge.zeeve.net/address/0x36C02dA8a0983159322a80FFE9F24b1acfF8B570) | AI card grading on-chain notary (NFT), retired with card grading | ~90K |
+| **GradingEscrow** | [`0xe784...bB82`](https://explorer.testnet.liteforge.zeeve.net/address/0xe784d2AE4171De8f909eb638a60BE03B2341bB82) | Grading payment, retired: please don't send to it, requests are no longer answered | — |
 | **TCGOracleToken** | [`0x8D0A...9AD4`](https://explorer.testnet.liteforge.zeeve.net/address/0x8D0AF701d318Be518F9ca6934B8F76Be24029AD4) | TCGO governance token (1M supply) | — |
 
 ### MerklePriceOracle — How It Works
@@ -266,7 +262,9 @@ All endpoints are free and public. The oracle server runs on a Mac Mini behind a
 
 ## 🔍 AI Grading Methodology
 
-The grader follows **PSA/Beckett standards** using Qwen 2.5 VL 7B (local inference via Ollama):
+> **Retired in October 2026.** The website takes no new cards. This section describes how it worked.
+
+The grader followed **PSA/Beckett standards** using Qwen 2.5 VL 7B (local inference via Ollama):
 
 ```
 ┌─────────────┬──────────────────────────────────────────┐
@@ -283,7 +281,8 @@ The grader follows **PSA/Beckett standards** using Qwen 2.5 VL 7B (local inferen
 - Final grade is **capped by the lowest sub-score** (weakest link rule)
 - Most cards grade **5–8** — a 10 is virtually impossible
 - Conservative by design — matches real-world PSA expectations
-- Costs 0.001 zkLTC per grade (free testnet tokens from faucet)
+- Cost 0.001 zkLTC per grade (free testnet tokens from faucet)
+- No answer from the AI means no grade: `scripts/litvm_grader.py` never makes one up
 
 ---
 
@@ -292,7 +291,7 @@ The grader follows **PSA/Beckett standards** using Qwen 2.5 VL 7B (local inferen
 ```
 Blockchain       LitVM LiteForge (Litecoin L2, Chain ID 4441)
 Smart Contracts  Solidity ^0.8.28 (OpenZeppelin 5.x — Ownable2Step, Pausable, MerkleProof)
-AI Model         Qwen 2.5 VL 7B via Ollama (local inference, zero cloud)
+AI Model         Qwen 2.5 VL 7B via Ollama (card grading, retired October 2026)
 Price Data       TCGplayer market prices, 456,616 products — USD panel FROZEN 2026-09-07; Japanese two-sided quotes (365K cards) refresh daily
 eBay Comps       eBay Browse API (OAuth2 Client Credentials)
 Database         SQLite (12.7M rows, 2 indexes, ~1.2GB)
@@ -322,7 +321,7 @@ litvm-tcg-oracle/
 │   ├── merkle_deploy.py            # Deploys MerklePriceOracle contract (ABI + bytecode next to it)
 │   ├── deploy_v2.py                # Deploys TCGPriceOracleV2 contract
 │   ├── litvm_updater_v2.py         # Hourly cron — pushes top 50 prices to V2 (skips while USD frozen)
-│   └── litvm_grader.py             # AI grading worker (Qwen 2.5 VL → PSA score)
+│   └── litvm_grader.py             # AI grading worker (retired October 2026)
 ├── test/
 │   ├── MerklePriceOracle.test.js   # 31 unit tests for Merkle verification
 │   └── TCGPriceOracleV2.test.js    # V2 batch update, TWAP, pause tests
@@ -366,7 +365,7 @@ This is a live product — no setup required to use it.
 
 👉 **[Launch the app →](https://www.the-undesirables.com/litvm)**
 
-Browse 432K cards, compare eBay prices, grade a card for 0.001 zkLTC (free testnet tokens).
+Browse 432K cards and compare eBay prices.
 
 ### For Developers
 
@@ -413,7 +412,6 @@ python3 scripts/deploy_v2.py
 | Price data rows | **12.7 million** (30 days of daily snapshots) |
 | On-chain updates | Graded root daily · Japanese + sports panels daily · Weather hourly · USD Merkle root + V2 TWAP frozen since 2026-09-07 |
 | Search latency | **~50ms** across 432K products |
-| AI grading time | **~60 seconds** per card |
 | Infrastructure | 1 Mac Mini (M-series, 16GB) + Cloudflare tunnel |
 | Cloud dependency | **Zero** — no AWS, no GCP, no OpenAI |
 
