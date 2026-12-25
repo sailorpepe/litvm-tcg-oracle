@@ -183,7 +183,7 @@ Leaf encoding (double-hash, OpenZeppelin standard):
 **Security features:**
 - `Ownable2Step` — prevents accidental ownership transfer
 - `Pausable` — emergency kill switch
-- 48-hour staleness threshold — data must be fresh
+- `isRootFresh()` tells whether a root was sent in the last 48 hours. It says nothing about the age of the prices in it: a new root goes up every morning, and its USD prices are from 2026-09-07. Every proof from the API carries its `data_date`.
 - Full root history for audit trail
 - Double-hash leaf encoding prevents second-preimage attacks
 
@@ -410,7 +410,7 @@ python3 scripts/deploy_v2.py
 |--------|-------|
 | Products tracked | **432,000+** across 13 game categories |
 | Price data rows | **12.7 million** (30 days of daily snapshots) |
-| On-chain updates | Graded root daily · Japanese + sports panels daily · Weather hourly · USD Merkle root + V2 TWAP frozen since 2026-09-07 |
+| On-chain updates | Graded root daily · Japanese + sports panels daily · Weather hourly · USD Merkle root daily, with prices frozen at 2026-09-07 · V2 TWAP frozen since 2026-09-07 |
 | Search latency | **~50ms** across 432K products |
 | Infrastructure | 1 Mac Mini (M-series, 16GB) + Cloudflare tunnel |
 | Cloud dependency | **Zero** — no AWS, no GCP, no OpenAI |
