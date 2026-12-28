@@ -12,7 +12,7 @@ Built on [LitVM LiteForge](https://litvm.com/) — Litecoin's EVM-Compatible Lay
 [![License: BSL 1.1](https://img.shields.io/badge/License-BSL_1.1-blue.svg)](LICENSE)
 [![Chain](https://img.shields.io/badge/Chain-LitVM_LiteForge_(4441)-00dcff.svg)](https://explorer.testnet.liteforge.zeeve.net)
 [![Products](https://img.shields.io/badge/Products-456%2C716-00ff6a.svg)](https://www.the-undesirables.com/litvm)
-[![Price Rows](https://img.shields.io/badge/Price_Data-109%2C091%2C006_rows-f472b6.svg)](#-data-pipeline)
+[![Price Rows](https://img.shields.io/badge/Price_Data-109%2C091%2C006_rows-f472b6.svg)](#-supported-games)
 [![Tests](https://img.shields.io/badge/Tests-196_passing-22c55e.svg)](#-testing)
 
 [Live App](https://www.the-undesirables.com/litvm) · [Block Explorer](https://explorer.testnet.liteforge.zeeve.net) · [API Docs](https://www.the-undesirables.com/docs)
