@@ -4,16 +4,16 @@
 
 # ⚡ LitVM TCG Oracle
 
-**On-Chain Price Oracle for 446,000+ Trading Cards**
+**On-Chain Price Oracle for 290,313 Trading Card Products**
 
 Built on [LitVM LiteForge](https://litvm.com/) — Litecoin's EVM-Compatible Layer 2
 
 [![GitHub stars](https://img.shields.io/github/stars/sailorpepe/litvm-tcg-oracle?style=flat-square)](https://github.com/sailorpepe/litvm-tcg-oracle/stargazers)
 [![License: BSL 1.1](https://img.shields.io/badge/License-BSL_1.1-blue.svg)](LICENSE)
 [![Chain](https://img.shields.io/badge/Chain-LitVM_LiteForge_(4441)-00dcff.svg)](https://explorer.testnet.liteforge.zeeve.net)
-[![Products](https://img.shields.io/badge/Products-456K+-00ff6a.svg)](https://www.the-undesirables.com/litvm)
-[![Price Rows](https://img.shields.io/badge/Price_Data-26.9M_rows-f472b6.svg)](#-data-pipeline)
-[![Tests](https://img.shields.io/badge/Tests-Passing-22c55e.svg)](#-testing)
+[![Products](https://img.shields.io/badge/Products-456%2C716-00ff6a.svg)](https://www.the-undesirables.com/litvm)
+[![Price Rows](https://img.shields.io/badge/Price_Data-109%2C091%2C006_rows-f472b6.svg)](#-data-pipeline)
+[![Tests](https://img.shields.io/badge/Tests-196_passing-22c55e.svg)](#-testing)
 
 [Live App](https://www.the-undesirables.com/litvm) · [Block Explorer](https://explorer.testnet.liteforge.zeeve.net) · [API Docs](https://www.the-undesirables.com/docs)
 
@@ -81,11 +81,11 @@ carries a `set` field and a `product_id` you can pass straight to the other tool
 
 ## 🔮 Overview
 
-A trustless price oracle for the $50B+ trading card market — verifying 284,000+ actively-priced products on-chain using Merkle proofs (of 456K+ indexed), with a TWAP price feed for the top 50 blue-chip cards.
+A trustless price oracle for the $50B+ trading card market — verifying 290,313 priced products on-chain using Merkle proofs (of 456,716 indexed), with a TWAP price feed for the top 50 blue-chip cards.
 
 | Feature | Description |
 |---------|-------------|
-| **📊 Merkle Price Oracle** | 290K priced products (of 456K+ indexed) verified via a single on-chain Merkle root. Anyone can prove any price. |
+| **📊 Merkle Price Oracle** | 290,313 priced products (of 456,716 indexed) verified via a single on-chain Merkle root. Anyone can prove any price. |
 | **💎 Graded 100** | Top 100 graded cards ranked by PSA premium — switchable by grade (PSA 10–5) |
 | **⚡ Price Feed (V2)** | Top 50 blue-chip products, 24-period TWAP ring buffer — the hourly updater skips while the USD source is frozen (since 2026-09-07) |
 | **🔍 AI Card Grader** | Retired in October 2026. The website takes no new cards. |
@@ -110,7 +110,7 @@ A trustless price oracle for the $50B+ trading card market — verifying 284,000
 | 🔥 Dragon Ball | 56 | 5K+ | TCGplayer market price (USD panel; frozen 2026-09-07) |
 | + 4 more | — | — | TCGplayer market price (USD panel; frozen 2026-09-07) |
 
-**Total: 446,000+ products · 26.9M price rows · 100+ days of daily snapshots**
+**Total: 456,716 products · 109,091,006 price rows · price history from 2025-07-09 to 2026-09-07**
 
 ---
 
@@ -123,28 +123,29 @@ A trustless price oracle for the $50B+ trading card market — verifying 284,000
                            │                                  │
                            │  ┌────────────────────────────┐  │
                            │  │   MerklePriceOracle        │  │
-                           │  │   456K+ products            │  │
+                           │  │   290,313 priced products  │  │
       ┌──────────────┐     │  │   1 Merkle root / day      │  │
       │  USD panel   │     │  └────────────────────────────┘  │
-      │  (TCGPlayer)  │     │                                  │
-      │  456K+ products │────▶│  ┌────────────────────────────┐  │
+      │  (TCGPlayer) │     │                                  │
+      │ 456,716 items│────▶│  ┌────────────────────────────┐  │
       └──────────────┘     │  │   TCGPriceOracleV2         │  │
-             │             │  │   50 blue-chips             │  │
-             ▼             │  │   TWAP (frozen since 09-07) │  │
+             │             │  │   50 blue-chips            │  │
+             ▼             │  │   TWAP (frozen since 09-07)│  │
       ┌──────────────┐     │  └────────────────────────────┘  │
       │  Mac Mini    │────▶│                                  │
       │  SQLite DB   │     └──────────────────────────────────┘
-      │  26.9M rows  │
-      │  FastAPI      │────▶  REST API (search, history, eBay)
-      │  Ollama       │────▶  AI Card Grading (retired)
+      │  109,091,006 │
+      │  price rows  │
+      │  FastAPI     │────▶  REST API (search, history, eBay)
+      │  Ollama      │────▶  AI Card Grading (retired)
       └──────────────┘
              │
              ▼
       ┌──────────────┐     ┌──────────────────┐
-      │  eBay Browse  │     │  Next.js App     │
-      │  API (comps)  │     │  (Vercel)        │
-      └──────────────┘     │  the-undesirables │
-                           │  .com/litvm       │
+      │  eBay Browse │     │  Next.js App     │
+      │  API (comps) │     │  (Cloudflare)    │
+      └──────────────┘     │  the-undesirables│
+                           │  .com/litvm      │
                            └──────────────────┘
 ```
 
@@ -156,10 +157,10 @@ A trustless price oracle for the $50B+ trading card market — verifying 284,000
 
 | Contract | Address | Purpose | Gas Cost |
 |----------|---------|---------|----------|
-| **MerklePriceOracle** | [`0x20A8...e80E`](https://explorer.testnet.liteforge.zeeve.net/address/0x20A812309AD14aa39B59aE2791972dfe8dDDe80E) | Merkle root for 290K prices | ~162K (hourly) |
-| **GradedPriceOracle** | [`0x6cca...2f17`](https://explorer.testnet.liteforge.zeeve.net/address/0x6cca6D7727525595D3A5A1197133086507b82f17) | Graded prices Merkle root (PSA 10–5) | ~101K (1 tx/day) |
-| **WeatherEdgeOracle** | [`0x9955...6696`](https://explorer.testnet.liteforge.zeeve.net/address/0x9955afC8AE25405ed9FcE66c23fa8E02eB3b6696) | 10-city weather Merkle root (NWS vs Kalshi) | ~162K (1 tx/hour) |
-| **TCGPriceOracleV2** | [`0x697b...720E`](https://explorer.testnet.liteforge.zeeve.net/address/0x697bF6AE96fb05a47106abd012C39855A16a720E) | Live price feed + TWAP | ~450K (1 tx/hour) |
+| **MerklePriceOracle** | [`0x20A8...e80E`](https://explorer.testnet.liteforge.zeeve.net/address/0x20A812309AD14aa39B59aE2791972dfe8dDDe80E) | Merkle root for 290,313 prices | ~91K (1 tx/day) |
+| **GradedPriceOracle** | [`0x6cca...2f17`](https://explorer.testnet.liteforge.zeeve.net/address/0x6cca6D7727525595D3A5A1197133086507b82f17) | Graded prices Merkle root (PSA 10–5) | ~94K (1 tx/day) |
+| **WeatherEdgeOracle** | [`0x9955...6696`](https://explorer.testnet.liteforge.zeeve.net/address/0x9955afC8AE25405ed9FcE66c23fa8E02eB3b6696) | 10-city weather Merkle root (NWS vs Kalshi) | ~91K (1 tx every 15 min) |
+| **TCGPriceOracleV2** | [`0x697b...720E`](https://explorer.testnet.liteforge.zeeve.net/address/0x697bF6AE96fb05a47106abd012C39855A16a720E) | Price feed + TWAP, top 50 cards | ~956K (paused, last write 2026-12-12) |
 | **TCGPriceOracle (V1)** | [`0xA79C...5771`](https://explorer.testnet.liteforge.zeeve.net/address/0xA79C6b3922949fcaBb518f56f0B6e68Ca7115771) | Original oracle (retired) | — |
 | **GradeNotary** | [`0x36C0...B570`](https://explorer.testnet.liteforge.zeeve.net/address/0x36C02dA8a0983159322a80FFE9F24b1acfF8B570) | AI card grading on-chain notary (NFT), retired with card grading | ~90K |
 | **GradingEscrow** | [`0xe784...bB82`](https://explorer.testnet.liteforge.zeeve.net/address/0xe784d2AE4171De8f909eb638a60BE03B2341bB82) | Grading payment, retired: please don't send to it, requests are no longer answered | — |
@@ -167,7 +168,7 @@ A trustless price oracle for the $50B+ trading card market — verifying 284,000
 
 ### MerklePriceOracle — How It Works
 
-The core innovation: instead of writing 290K prices on-chain (impossible gas cost), we build a Merkle tree off-chain and push only the **32-byte root** on-chain. Anyone can verify any individual price by requesting a proof from the API.
+The core innovation: instead of writing 290,313 prices on-chain (impossible gas cost), we build a Merkle tree off-chain and push only the **32-byte root** on-chain. Anyone can verify any individual price by requesting a proof from the API.
 
 ```
 Leaf encoding (double-hash, OpenZeppelin standard):
@@ -204,7 +205,7 @@ All endpoints are free and public. The oracle server runs on a Mac Mini behind a
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
-| `/api/v1/search?query=charizard&game=Pokemon&limit=20` | GET | Search 456K+ products with game filtering |
+| `/api/v1/search?query=charizard&game=Pokemon&limit=20` | GET | Search 456,716 products with game filtering |
 | `/api/v1/history?product_id=197780` | GET | 30-day price history + stats + snapshot |
 | `/api/v1/ebay-comps?query=Charizard+Base+Set&limit=8` | GET | Active eBay listings for price comparison |
 | `/api/v1/market?game=Pokemon&limit=10` | GET | **SUSPENDED 2026-09-12** — USD panel frozen; returns `200 {status: suspended}`, not charged |
@@ -270,11 +271,11 @@ The grader followed **PSA/Beckett standards** using Qwen 2.5 VL 7B (local infere
 ┌─────────────┬──────────────────────────────────────────┐
 │  CENTERING  │  Border ratio analysis (55/45 = PSA 10)  │
 ├─────────────┼──────────────────────────────────────────┤
-│  CORNERS    │  Wear, whitening, rounding detection      │
+│  CORNERS    │  Wear, whitening, rounding detection     │
 ├─────────────┼──────────────────────────────────────────┤
-│  EDGES      │  Chipping, whitening, rough cut analysis  │
+│  EDGES      │  Chipping, whitening, rough cut analysis │
 ├─────────────┼──────────────────────────────────────────┤
-│  SURFACE    │  Scratches, print defects, crease scan    │
+│  SURFACE    │  Scratches, print defects, crease scan   │
 └─────────────┴──────────────────────────────────────────┘
 ```
 
@@ -292,13 +293,13 @@ The grader followed **PSA/Beckett standards** using Qwen 2.5 VL 7B (local infere
 Blockchain       LitVM LiteForge (Litecoin L2, Chain ID 4441)
 Smart Contracts  Solidity ^0.8.28 (OpenZeppelin 5.x — Ownable2Step, Pausable, MerkleProof)
 AI Model         Qwen 2.5 VL 7B via Ollama (card grading, retired October 2026)
-Price Data       TCGplayer market prices, 456,616 products — USD panel FROZEN 2026-09-07; Japanese two-sided quotes (365K cards) refresh daily
+Price Data       TCGplayer market prices, 456,716 products — USD panel FROZEN 2026-09-07; Japanese quotes (378,741 cards on 2026-12-28) refresh daily
 eBay Comps       eBay Browse API (OAuth2 Client Credentials)
-Database         SQLite (12.7M rows, 2 indexes, ~1.2GB)
+Database         SQLite (109,091,006 price rows)
 Backend          FastAPI + uvicorn (Python 3.10+)
 Frontend         Next.js 15 + RainbowKit + wagmi + ethers.js
 Image Pipeline   Pillow + pillow-heif (HEIC/WebP/PNG → JPEG)
-Testing          Hardhat + Chai (31 MerklePriceOracle tests + V2 tests)
+Testing          Hardhat + Chai (196 tests)
 Hosting          Mac Mini (M-series, 16GB) via Cloudflare tunnel
 ```
 
@@ -311,7 +312,7 @@ litvm-tcg-oracle/
 ├── assets/
 │   └── banner.png
 ├── contracts/
-│   ├── MerklePriceOracle.sol       # Merkle root oracle — verifies 432K prices
+│   ├── MerklePriceOracle.sol       # Merkle root oracle — verifies 290,313 prices
 │   ├── GradedPriceOracle.sol       # Graded prices Merkle oracle — PSA 10–5
 │   ├── WeatherEdgeOracle.sol       # Weather derivatives Merkle oracle — 10 US cities
 │   ├── TCGPriceOracleV2.sol        # Live feed — top 50 with TWAP ring buffer
@@ -322,9 +323,12 @@ litvm-tcg-oracle/
 │   ├── deploy_v2.py                # Deploys TCGPriceOracleV2 contract
 │   ├── litvm_updater_v2.py         # Hourly cron — pushes top 50 prices to V2 (skips while USD frozen)
 │   └── litvm_grader.py             # AI grading worker (retired October 2026)
-├── test/
-│   ├── MerklePriceOracle.test.js   # 31 unit tests for Merkle verification
-│   └── TCGPriceOracleV2.test.js    # V2 batch update, TWAP, pause tests
+├── test/                           # 196 tests
+│   ├── MerklePriceOracle.test.js   # 31: Merkle verification
+│   ├── GradedPriceOracle.test.js   # 55: graded prices
+│   ├── TCGPriceOracleV2.test.js    # 63: V2 batch update, TWAP, pause
+│   ├── SoulPredictionOracle.test.js # 6: soul predictions
+│   └── GradeNotary.test.js         # 41: grading notary (retired)
 ├── artifacts/                      # Hardhat compilation output
 ├── hardhat.config.js               # LiteForge network config (Chain 4441)
 ├── package.json
@@ -352,7 +356,7 @@ npx hardhat test
 - `computeLeaf()` matches Solidity encoding
 - `verifyAndRecord()` emits events
 
-**TCGPriceOracleV2 tests**:
+**TCGPriceOracleV2 tests** (63 cases):
 - Batch price updates, TWAP ring buffer
 - Gas optimization, batch size limits
 - Category filtering, product lookups
@@ -365,7 +369,7 @@ This is a live product — no setup required to use it.
 
 👉 **[Launch the app →](https://www.the-undesirables.com/litvm)**
 
-Browse 432K cards and compare eBay prices.
+Browse 456,716 products and compare eBay prices.
 
 ### For Developers
 
@@ -408,10 +412,10 @@ python3 scripts/deploy_v2.py
 
 | Metric | Value |
 |--------|-------|
-| Products tracked | **432,000+** across 13 game categories |
-| Price data rows | **12.7 million** (30 days of daily snapshots) |
-| On-chain updates | Graded root daily · Japanese + sports panels daily · Weather hourly · USD Merkle root daily, with prices frozen at 2026-09-07 · V2 TWAP frozen since 2026-09-07 |
-| Search latency | **~50ms** across 432K products |
+| Products tracked | **456,716** across 25+ games |
+| Price data rows | **109,091,006** (2025-07-09 to 2026-09-07) |
+| On-chain updates | Graded root daily · Japanese + sports panels daily · Weather every 15 minutes · USD Merkle root daily, with prices frozen at 2026-09-07 · V2 TWAP frozen since 2026-09-07 |
+| Search latency | **~0.3 s** over the internet, across 456,716 products |
 | Infrastructure | 1 Mac Mini (M-series, 16GB) + Cloudflare tunnel |
 | Cloud dependency | **Zero** — no AWS, no GCP, no OpenAI |
 
@@ -421,7 +425,7 @@ python3 scripts/deploy_v2.py
 
 **Built by [THE UNDESIRABLES LLC](https://www.the-undesirables.com)** · sailorpepe.eth
 
-*432,000 prices. One Merkle root. Zero cloud.*
+*290,313 prices. One Merkle root. Zero cloud.*
 
 </div>
 
@@ -470,6 +474,6 @@ Building a commercial product? Want guaranteed API access or white-label integra
 
 USD market prices originate from TCGPlayer. **That upstream feed is currently unavailable, so USD prices are frozen at their last good date.** Every price response carries its own `latest_date`, and the oracle root publishes live panel state under `panels` — read that rather than assuming.
 
-A Japanese-print panel refreshes every morning: 24 games, ~364K cards, ~167K of them carrying **both** an asking price and a dealer buyback bid. Graded comps, sports boards and the proof layer are unaffected.
+A Japanese-print panel refreshes every morning: 24 games, 378,741 cards on 2026-12-28, 174,761 of them carrying **both** an asking price and a dealer buyback bid. Graded comps, sports boards and the proof layer are unaffected.
 
 We claim no rights in any underlying price data and redistribute no provider's dataset.
